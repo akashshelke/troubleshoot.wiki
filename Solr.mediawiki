@@ -1,0 +1,16 @@
+# # su - infra-solr 
+# # kinit -kt /etc/security/keytabs/ambari-infra-solr.service.keytab infrasolr/`hostname -f` 
+
+# # curl -iv --negotiate -u: "http://`hostname -f`:8886/solr/admin/collections?action=DELETE&name=ranger_audits&async=delete_ranger_audits" 
+
+# # curl -iv --negotiate -u : "http://`hostname -f`:8886/solr/admin/collections?action=CREATE&name=ranger_audits&numShards=2&replicationFactor=2&collection.configName=ranger_audits&maxShardsPerNode=10"
+
+# #curl -iv --negotiate -u : 'http://`hostname -f`:8886/solr/admin/collections?action=ADDREPLICA&collection=ranger_audits&shard=shard1&node=node3.example.com:8886_solr'
+
+# #- Also you can use below commands as well to Rebalance the replica's, 
+# # curl -iv --negotiate -u : 'http://`hostname -f`:88866/solr/admin/collections?action=REBALANCEgetS&collection=ranger_audits' 
+# curl -k --negotiate -u : "http://$(hostname -f):8886/solr/admin/collections?action=FORCELEADER&collection=ranger_audits&shard-shard5"
+
+# #get status of command
+# #curl --negotiate -u : "https://$(hostname -f):8886/solr/admin/collections?action=CLUSTERSTATUS&collection=ranger_audits&wt=json"
+# ***
