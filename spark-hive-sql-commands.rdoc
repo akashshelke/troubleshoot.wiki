@@ -8,7 +8,7 @@ HIVE:
      select * from testtable11 where a = '0001-01-01 00:00:00.0';
 
 
-SPARK:
+SPARK-HIVE-HWC:
 
    val hive = com.hortonworks.spark.sql.hive.llap.HiveWarehouseBuilder.session(spark).build()
    hive.setDatabase("testdb")
@@ -16,3 +16,9 @@ SPARK:
    all.show()
    val few = hive.executeQuery("select * from testtable1 where a = '0001-01-01 00:00:00.0'")
    few.show()
+
+WORDCOUNT:
+spark-shell 
+val textFile = sc.textFile("hdfs://namenodeha/user/akash/text.txt")
+val counts = textFile.flatMap(line => line.split(" ")).map(word => (word, 1)).reduceByKey(_ + _)
+val chill = counts.collect().foreach(println)
