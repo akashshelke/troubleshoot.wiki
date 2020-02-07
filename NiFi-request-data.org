@@ -7,4 +7,7 @@ Please attach
 -nifi-app.log from nodes which are disconnecting
 -nifi.properties and bootstrap.conf from /etc/nifi/conf/
 -please attach screenshot of status bar of nifi canvas (it will give me idea of total processors, threads running etc)
--Screenshot of "NiFi UI >>Cluster>> JVM tab" (to get heap usage of nifi nodes)* # * 
+-Screenshot of "NiFi UI >>Cluster>> JVM tab" (to get heap usage of nifi nodes)
+- please let me know what is the value of below parameters in NIFI UI>>Global menu>>controller settings
+Maximum Timer Driven Thread Count
+Maximum Event Driven Thread Count
