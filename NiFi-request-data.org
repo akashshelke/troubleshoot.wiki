@@ -1,0 +1,10 @@
+Please let me know
+-How many nifi nodes you have?
+-How many are disconnecting?
+-How frequently this is happening ?
+
+Please attach
+-nifi-app.log from nodes which are disconnecting
+-nifi.properties and bootstrap.conf from /etc/nifi/conf/
+-please attach screenshot of status bar of nifi canvas (it will give me idea of total processors, threads running etc)
+-Screenshot of "NiFi UI >>Cluster>> JVM tab" (to get heap usage of nifi nodes)* # * 
