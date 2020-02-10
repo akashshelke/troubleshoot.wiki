@@ -1,0 +1,33 @@
+-To start a processor
+1. get client id 
+curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XGET https://c1157-node4.squadron-labs.com:9091/nifi-api/processors/719b92b7-016c-1000-ffff-ffffda3f6c95 |grep -i client
+
+2. create a json file 
+
+[root@c1157-node2 ~]# cat processorstatus.json 
+{
+  "status": {
+    "runStatus": "STOPPED"
+  },
+  "component": {
+    "state": "STOPPED",
+    "id": "719b92b7-016c-1000-ffff-ffffda3f6c95"
+  },
+  "id": "719b92b7-016c-1000-ffff-ffffda3f6c95",
+  "revision": {
+    "version": 3,
+    "clientId": "2e9e626e-0170-1000-2205-f9e7a42cf20e"
+  }
+} 
+
+3.get token 
+#token=`curl -k 'https://c1157-node4.squadron-labs.com:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=raje&password=Centos'`
+
+4. use api
+curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d @processorstatus.json https://c1157-node4.squadron-labs.com:9091/nifi-api/processors/719b92b7-016c-1000-ffff-ffffda3f6c95
+
+
+-----start / stop a processor group
+#token=`curl -k 'https://c1157-node4.squadron-labs.com:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=akash&password=Centos'`
+
+#curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d'{"id":"0a8d0312-016c-1000-0000-00001781c5ce","state":"RUNNING"}' https://c1157-node4.squadron-labs.com:9091/nifi-api/flow/process-groups/0a8d0312-016c-1000-0000-00001781c5ce
