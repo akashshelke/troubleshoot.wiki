@@ -1,6 +1,6 @@
 -To start a processor
 1. get client id 
-curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XGET https://c1157-node4.squadron-labs.com:9091/nifi-api/processors/719b92b7-016c-1000-ffff-ffffda3f6c95 |grep -i client
+curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XGET https://`hostname -f`:9091/nifi-api/processors/719b92b7-016c-1000-ffff-ffffda3f6c95 |grep -i client
 
 2. create a json file 
 
@@ -11,23 +11,22 @@ curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application
   },
   "component": {
     "state": "STOPPED",
-    "id": "719b92b7-016c-1000-ffff-ffffda3f6c95"
+    "id": "<processor uuid>"
   },
-  "id": "719b92b7-016c-1000-ffff-ffffda3f6c95",
+  "id": "<processor uuid>",
   "revision": {
     "version": 3,
-    "clientId": "2e9e626e-0170-1000-2205-f9e7a42cf20e"
+    "clientId": "<clientid from first commennt>"
   }
 } 
 
 3.get token 
-#token=`curl -k 'https://c1157-node4.squadron-labs.com:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=raje&password=Centos'`
+#token=`curl -k 'https://`hostname -f`:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=raje&password=Centos'`
 
 4. use api
-curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d @processorstatus.json https://c1157-node4.squadron-labs.com:9091/nifi-api/processors/719b92b7-016c-1000-ffff-ffffda3f6c95
-
+curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d @processorstatus.json https://`hostname -f`:9091/nifi-api/processors/<processor uuid>
 
 -----start / stop a processor group
-#token=`curl -k 'https://c1157-node4.squadron-labs.com:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=akash&password=Centos'`
+#token=`curl -k 'https://`hostname -f`:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=<username>&password=<user password>'`
 
-#curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d'{"id":"0a8d0312-016c-1000-0000-00001781c5ce","state":"RUNNING"}' https://c1157-node4.squadron-labs.com:9091/nifi-api/flow/process-groups/0a8d0312-016c-1000-0000-00001781c5ce
+#curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d'{"id":"\<processor group id>","state":"RUNNING"}' https://`hostname -f`:9091/nifi-api/flow/process-groups/<processor group id>
