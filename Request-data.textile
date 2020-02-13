@@ -1,0 +1,16 @@
+To investigate reason of crash please attach below data from timeframe of issue
+-/var/log/ambari-infra-solr/solr_gc.log
+-/var/log/ambari-infra-solr/solr.log
+-screenshot of SOLR UI>>Cloud>>graph 
+-output file loglist.txt from below commands 
+#ls -ltr /var/log/ambari-infra-solr/ >> loglist.txt 
+-output of below command to get solr jvm parameters
+#ps -ef|grep -i solr
+-size of audits
+#du -sh /var/lib/ambari-infra-solr/data/* . (if you are using any other dir then please change this dir to config specified in Ambari>>infra solr>>setting>>>Infra Solr data dir> )
+
+Also please let me know
+-how many total solr nodes you have?
+-how many of them crashing ?
+
+
