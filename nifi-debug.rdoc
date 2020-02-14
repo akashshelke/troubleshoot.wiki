@@ -1,0 +1,3 @@
+Please add below line in Ambari >>nifi>>configs >> Advanced nifi-node-logback-env >> Template for logback.xml
+
+#<logger name='org.apache.nifi.nar' level='DEBUG' />
