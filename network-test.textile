@@ -1,0 +1,6 @@
+#nc -lk <any available random port>
+
+#telnet hostname <same port used in nc>
+
+#ssh hostname 
+#telnet hostname  <same port used in nc>
