@@ -11,3 +11,5 @@ Please attach
 - please let me know what is the value of below parameters in NIFI UI>>Global menu>>controller settings
 Maximum Timer Driven Thread Count
 Maximum Event Driven Thread Count
+-Also please let me know 
+Ambari>>nifi>>coinfigs>>advance nifi-env >>"Open files limit for Nifi"
