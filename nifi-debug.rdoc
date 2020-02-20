@@ -1,3 +1,18 @@
 Please add below line in Ambari >>nifi>>configs >> Advanced nifi-node-logback-env >> Template for logback.xml
 
 #<logger name='org.apache.nifi.nar' level='DEBUG' />
+
+
+-------threaddump
+>>get threadump from disconnected node at time of disconnection 
+/usr/hdf/current/nifi/bin/nifi.sh dump /tmp/$(hostname -f)_$(date +%Y-%m-%d_%H:%M)_thread_dump.log
+Please run 4 iterations of thread dump 5 minutes apart please
+
+-----heap -----
+Please go to Ambari>>nifi>>configs>>Advanced nifi-bootstrap-env>>Template for bootstrap.conf
+And add below lines at bottom of this file
+
+java.arg.20=-XX:+PrintGCDetails
+java.arg.21=-XX:+PrintGCTimeStamps
+java.arg.22=-XX:+PrintGCDateStamps
+java.arg.23=-Xloggc:<file>
