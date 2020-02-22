@@ -1,0 +1,8 @@
+/usr/jdk64/jdk1.8.0_112/bin/keytool -genkey -alias nifi -keyalg RSA -dname "CN=nifi-certs,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -ext SubjectAlternativeName=DNS:<host1>,DNS:<host2>,DNS:<host3>
+
+----create truststore from keystore
+#/usr/jdk64/jdk1.8.0_112/bin/keytool -export -alias nifi -keystore keystore.jks -file /tmp/nifi.crt
+#/usr/jdk64/jdk1.8.0_112/bin/keytool -import -alias thisnifi -keystore truststore.jks -file /tmp/nifi.crt
+
+----get public cert of a server
+openssl s_client -connect <hostname>:<port>
