@@ -22,3 +22,5 @@ val hive = HiveWarehouseSession.session(spark).build()
 hive.showDatabases.show
 hive.setDatabase("<db-name>")
 hive.showTables.show
+hive.execute("SELECT * FROM unencrypted.unencrypted").show(10000) //return only 1000 rows by default
+hive.executeQuery("SELECT * FROM unencrypted.unencrypted").show(10000) //returns all possible
