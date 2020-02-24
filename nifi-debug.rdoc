@@ -2,7 +2,7 @@ Please add below line in Ambari >>nifi>>configs >> Advanced nifi-node-logback-en
 
 #<logger name='org.apache.nifi.nar' level='DEBUG' />
 
-
+<logger name="org.apache.nifi.remote" level="DEBUG"/>
 -------threaddump
 >>get threadump from disconnected node at time of disconnection 
 /usr/hdf/current/nifi/bin/nifi.sh dump /tmp/$(hostname -f)_$(date +%Y-%m-%d_%H:%M)_thread_dump.log
