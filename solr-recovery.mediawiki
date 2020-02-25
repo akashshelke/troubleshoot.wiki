@@ -15,23 +15,9 @@ Syntax:
 java -cp lucene-core-6.3.0.jar -ea:org.apache.lucene... org.apache.lucene.index.CheckIndex <path_to_index_folder> -exorcise
  
 Example:
-java -cp lucene-core-6.3.0.jar -ea:org.apache.lucene... org.apache.lucene.index.CheckIndex /Users/Rohit/Documents/SolrInstall/solr-6.3.0/example/cloud/node1/solr/gettingstarted_shard1_replica1/data/index -exorcise
+java -cp lucene-core-6.3.0.jar -ea:org.apache.lucene... org.apache.lucene.index.CheckIndex <solr data dir>/data/index -exorcise
  
 
 This command will remove the corrupt segments from the index (so there might be some data loss as the corrupt segments are purged)
 
  
-
-You will see an output similar to below:
-
------------------------------------------------------
-
- 
-
-Opening index @ /Users/Rohit/Documents/SolrInstall/solr-6.3.0/example/cloud/node1/solr/gettingstarted_shard1_replica1/data/index
-
- 
-
-Segments file=segments_1 numSegments=0 id=1gbklfuh4fgecaa913367pgxy
-
-No problems were detected with this index.
