@@ -2,11 +2,11 @@
 >> create a file on instance where hiveserver2 interactive is installed
 
 #cat /tmp/employeetable.txt (make sure that fields are separated by tab)
-1201	Gopal	45000	Technical manager
-1202	Manisha	45000	Proof reader
-1203	Masthanvali	40000	Technical writer
-1204	Kiran	40000	Hr Admin
-1205	Kranthi	30000	Op Admin
+1401	Akash	45000	Technical manager
+1402	Nitin	45000	Proof reader
+1403	Kisna	40000	Technical writer
+1404	babbal	41000	Hr Admin
+1405	Lakhan	33000	Op Admin
 
 >>create temp table
 CREATE TABLE IF NOT EXISTS encrypted.temp ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS TEXTFILE;
