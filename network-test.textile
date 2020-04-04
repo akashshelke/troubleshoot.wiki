@@ -4,4 +4,12 @@
 
 #ssh hostname 
 #telnet hostname  <same port used in nc>
-nc -vz $HOSTNAME $PORT
+#nc -vz $HOSTNAME $PORT
+
+---------------network---------
+-Check packet drop 
+#ping -n 100 <hostname>
+
+-network overview 
+#netstat -i 
+#netstat -s
