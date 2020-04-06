@@ -16,4 +16,4 @@ First create a json
 
 ---------livy curl
 #kinit
-#curl -H "Content-Type: application/json" --negotiate -u :  -X POST -d @/tmp/app.json http://c4157-node1.squadron.support.hortonworks.com:8999/batches
+#curl -H "Content-Type: application/json" --negotiate -u :  -X POST -d @/tmp/app.json http://<livy host>:8999/batches
