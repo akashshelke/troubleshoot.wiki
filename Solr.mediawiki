@@ -14,3 +14,6 @@
 # #get status of command
 # #curl --negotiate -u : "https://$(hostname -f):8886/solr/admin/collections?action=CLUSTERSTATUS&collection=ranger_audits&wt=json"
 # ***
+
+-check request of a request
+# http://MySolrHost:8886/solr/admin/collections?action=REQUESTSTATUS&requestid=1000 
