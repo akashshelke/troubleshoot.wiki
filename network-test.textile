@@ -13,3 +13,6 @@
 -network overview 
 #netstat -i 
 #netstat -s
+
+--------
+ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head
