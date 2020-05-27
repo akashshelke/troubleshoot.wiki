@@ -15,4 +15,4 @@
 #netstat -s
 
 --------
-ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head
+#ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head
