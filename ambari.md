@@ -1,0 +1,1 @@
+##/var/lib/ambari-server/resources/scripts/configs.py --user=xxxx --password=xxxxx --protocol https --port=<port> --action=set --host=localhost --cluster=<clustername> --config-type=infra-solr-env -k <property> -v <value>
