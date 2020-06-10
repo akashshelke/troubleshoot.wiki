@@ -1,6 +1,9 @@
 -------------Enable debug----------
 1) Copy the log4j.properties to a different location.
 # cp /etc/spark2/conf/log4j.properties /tmp/
+If you are using cdh 
+# cp /etc/spark/conf/log4j.properties.template /tmp/log4j.properties
+
 2) Change the log level to DEBUG.
 # sed -i 's/log4j.rootCategory=INFO, console/log4j.rootCategory=DEBUG, console/' /tmp/log4j.properties
 3) Run the Spark job with the DEBUG parameters.
