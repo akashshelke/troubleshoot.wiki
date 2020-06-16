@@ -8,23 +8,25 @@
 openssl s_client -connect <hostname>:<port>
 
 -------------------Enabling SSH for hdp for all self sign  (not a best way)----------------
+
+Only issue with below steps thant , I am not able to find a way to pass CN as variable
 #export host1=ashelke-1.hortonworks.com
 #export host2=ashelke-2.hortonworks.com
 #export host3=ashelke-3.hortonworks.com
 #export host4=ashelke-4.hortonworks.com
 #export host5=ashelke-5.hortonworks.com
 
-#keytool -genkey -alias nifi -keyalg RSA -dname "CN=$host1,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore1.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth
-#keytool -genkey -alias nifi -keyalg RSA -dname "CN=$host1,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore2.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth
-#keytool -genkey -alias nifi -keyalg RSA -dname "CN=ashelke-3.hortonworks.com,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore3.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth
-#keytool -genkey -alias nifi -keyalg RSA -dname "CN=ashelke-4.hortonworks.com,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore4.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth
-#keytool -genkey -alias nifi -keyalg RSA -dname "CN=ashelke-5.hortonworks.com,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore5.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth
+#keytool -genkey -alias nifi -keyalg RSA -dname "CN=<servername 1 >,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore1.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -storepass Centos
+#keytool -genkey -alias nifi -keyalg RSA -dname "CN=<servername 2>,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore2.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -storepass Centos
+#keytool -genkey -alias nifi -keyalg RSA -dname "CN=<servername 3>,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore3.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -storepass Centos
+#keytool -genkey -alias nifi -keyalg RSA -dname "CN=<servername 4 >,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore4.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -storepass Centos
+#keytool -genkey -alias nifi -keyalg RSA -dname "CN=<servername 5> ,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore5.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -storepass Centos
 
-#keytool -export -alias nifi -storepass Centos -keystore keystore1.jks -file /tmp/1.crt
-#keytool -export -alias nifi -storepass Centos -keystore keystore2.jks -file /tmp/2.crt
-#keytool -export -alias nifi -storepass Centos -keystore keystore3.jks -file /tmp/3.crt
-#keytool -export -alias nifi -storepass Centos -keystore keystore4.jks -file /tmp/4.crt
-#keytool -export -alias nifi -storepass Centos -keystore keystore5.jks -file /tmp/5.crt
+keytool -export -alias nifi -storepass Centos -keystore keystore1.jks -file /tmp/1.crt
+keytool -export -alias nifi -storepass Centos -keystore keystore2.jks -file /tmp/2.crt
+keytool -export -alias nifi -storepass Centos -keystore keystore3.jks -file /tmp/3.crt
+keytool -export -alias nifi -storepass Centos -keystore keystore4.jks -file /tmp/4.crt
+keytool -export -alias nifi -storepass Centos -keystore keystore5.jks -file /tmp/5.crt
 
 #keytool -import -alias node1 -storepass Centos -keystore truststore.jks -file /tmp/1.crt
 #keytool -import -alias node2 -storepass Centos -keystore truststore.jks -file /tmp/2.crt
@@ -32,20 +34,20 @@ openssl s_client -connect <hostname>:<port>
 #keytool -import -alias node4 -storepass Centos -keystore truststore.jks -file /tmp/4.crt
 #keytool -import -alias node5 -storepass Centos -keystore truststore.jks -file /tmp/5.crt
 
-#scp keystore1.jks $host1:/etc/server.keystore.jks
-#scp keystore2.jks $host2:/etc/server.keystore.jks
-#scp keystore3.jks $host3:/etc/server.keystore.jks
-#scp keystore4.jks $host4:/etc/server.keystore.jks
-#scp keystore5.jks $host5:/etc/server.keystore.jks
+scp keystore1.jks $host1:/etc/server.keystore.jks
+scp keystore2.jks $host2:/etc/server.keystore.jks
+scp keystore3.jks $host3:/etc/server.keystore.jks
+scp keystore4.jks $host4:/etc/server.keystore.jks
+scp keystore5.jks $host5:/etc/server.keystore.jks
 
-#scp truststore.jks $host1:/etc/server.truststore.jks
-#scp truststore.jks $host2:/etc/server.truststore.jks
-#scp truststore.jks $host3:/etc/searver.truststore.jks
-#scp truststore.jks $host4:/etc/server.truststore.jks
-#scp truststore.jks $host5:/etc/server.truststore.jks
+scp truststore.jks $host1:/etc/server.truststore.jks
+scp truststore.jks $host2:/etc/server.truststore.jks
+scp truststore.jks $host3:/etc/server.truststore.jks
+scp truststore.jks $host4:/etc/server.truststore.jks
+scp truststore.jks $host5:/etc/server.truststore.jks
 
-#ssh $host1 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
-#ssh $host2 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
-#ssh $host3 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
-#ssh $host4 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
-#ssh $host5 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
+ssh $host1 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
+ssh $host2 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
+ssh $host3 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
+ssh $host4 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
+ssh $host5 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
