@@ -1,9 +1,3 @@
-The error message seems to be related with yarn service keytab and not keytab you created.
-Their are different mechanisms to use a keytab and principle for a spark job.
-This mechanism can be change for every type of connection like , a spark-hbase job, spark-kafka job, jobs from zeppelin etc.
-
-So to check if the keytab is valid , you can run a sample pi job on cdh.
-
 Prerequisites:
 1>You spark user principle should have a hdfs dir created on hdfs 
 Example: I have a principle test@CLDR.COM
