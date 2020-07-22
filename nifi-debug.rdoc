@@ -3,6 +3,24 @@ Please add below line in Ambari >>nifi>>configs >> Advanced nifi-node-logback-en
 #<logger name='org.apache.nifi.nar' level='DEBUG' />
 
 <logger name="org.apache.nifi.remote" level="DEBUG"/>
+
+----to enable debug for login 
+Ambari>>nifi>>Advanced nifi-node-logback-env>>Template for logback.xml
+
+You will see below debug
+<logger name="org.apache.nifi.web.api.config" level="INFO" additivity="false">
+            <appender-ref ref="USER_FILE"/>
+            </logger>
+
+Please replace this three lines with below six lines as below 
+
+<logger name="org.apache.nifi.web.api.config" level="DEBUG" additivity="false">
+            <appender-ref ref="USER_FILE"/>
+            </logger>
+<logger name="org.springframework.security" level="DEBUG" additivity="false">
+            <appender-ref ref="USER_FILE"/>
+            </logger>
+
 -------threaddump
 >>get threadump from disconnected node at time of disconnection 
 /usr/hdf/current/nifi/bin/nifi.sh dump /tmp/$(hostname -f)_$(date +%Y-%m-%d_%H:%M)_thread_dump.log
