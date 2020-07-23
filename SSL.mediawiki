@@ -1,3 +1,6 @@
+--get public cert
+# openssl s_client -connect <remote fqdn>:<https port of remote server> 2>/dev/null </dev/null |  sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > /tmp/CERTIFICATE_NAME.pem
+
 /usr/jdk64/jdk1.8.0_112/bin/keytool -genkey -alias nifi -keyalg RSA -dname "CN=nifi-certs,OU=IT,O=AK,L=BULDHANA,S=MH,C=IN" -keystore keystore.jks -keysize 2048 -validity 365 -ext ExtendedKeyUsage=serverAuth,clientAuth -ext SubjectAlternativeName=DNS:<host1>,DNS:<host2>,DNS:<host3>
 
 ----create truststore from keystore
