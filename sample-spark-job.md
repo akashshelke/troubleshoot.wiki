@@ -18,7 +18,7 @@ Run below spark job
 #spark-submit --class org.apache.spark.examples.SparkPi --master yarn \
 --deploy-mode cluster SPARK_HOME/examples/lib/spark-examples.jar 10
 
-Here you have to pass correct path of spark-examples.jar jar.
+-Here you have to pass correct path of spark-examples.jar jar.
 You can find it with below command
 # find /opt/cloudera/parcels/ -name spark-examples*.jar
 
@@ -33,3 +33,7 @@ This job should give output like below as last lines once it is finished
 20/07/03 14:56:06 INFO util.ShutdownHookManager: Deleting directory /tmp/spark-5f1d658e-c73b-44b8-87d9-238c41bd3946
 20/07/03 14:56:06 INFO util.ShutdownHookManager: Deleting directory /tmp/spark-67cf06da-e6c2-4f0c-a470-914abed172ff
 -------------------------
+
+
+simple spark shell command
+#sc.parallelize(Array(1, 2, 3, 4, 7)).count()
