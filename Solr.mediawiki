@@ -17,3 +17,9 @@
 
 -check request of a request
 # http://MySolrHost:8886/solr/admin/collections?action=REQUESTSTATUS&requestid=1000 
+
+-check solr retention 
+#/usr/hdp/current/zookeeper-client/bin/zkCli.sh -server <zookeeper-server fqdn>:2181 get /infra-solr/configs/ranger_audits/solrconfig.xml >> /tmp/solroconfig.xml
+
+-check total solr doc count
+#curl --negotiate -u: "http://$(hostname -f):8886/solr/ranger_audits/select?q=(*:*)&wt=json&indent=true&rows=0"
