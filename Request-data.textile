@@ -13,4 +13,6 @@ Also please let me know
 -how many total solr nodes you have?
 -how many of them crashing ?
 
+#tar -czvf /tmp/config.tar /etc/hadoop/conf/*
+#tar -czvf /tmp/config.tar /etc/spark2/conf/*
 
