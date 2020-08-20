@@ -11,3 +11,8 @@ kafka-topics --bootstrap-server <kafka
 
 #cat /tmp/client.properties
 security.protocol=SASL_PLAINTEXT
+
+-kafka heap 
+You can go to   Ambari >> Kafka >> Config >> Advanced kafka-env
+-Add below line
+# export KAFKA_HEAP_OPTS='-Xmx4g -Xms4g'
