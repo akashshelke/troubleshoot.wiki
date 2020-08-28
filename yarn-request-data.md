@@ -1,3 +1,12 @@
+-For AM logs
+#yarn logs  --applicationId <application ID> -am ALL
+-For full logs
+#yarn logs  --applicationId <application ID> >> /tmp/appid_logs.txt
+-List apps
+yarn application  -list 
+yarn application  -list -appStates  RUNNING
+yarn application  -list -appStates  FAILED
+
 HDP:
 #ls -ltr /var/log/hadoop-yarn/yarn/ |grep resourcemanager
 #ls -ltr /var/log/hadoop-yarn/yarn/ |grep nodemanager
