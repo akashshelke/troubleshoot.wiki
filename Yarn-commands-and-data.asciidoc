@@ -1,8 +1,0 @@
--For AM logs
-#yarn logs  --applicationId <application ID> -am ALL
--For full logs
-#yarn logs  --applicationId <application ID> 
--List apps
-yarn application  -list 
-yarn application  -list -appStates  RUNNING
-yarn application  -list -appStates  FAILED
