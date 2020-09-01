@@ -16,3 +16,10 @@
 
 --------
 #ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head
+
+-----tcpdump for kerberos
+#yum install tcpdump -y 
+# tcpdump -i any -w /var/tmp/krb_.pcap port 88 &
+# any command like kafka producer
+
+# tshark -r /var/tmp/krb_.pcap -O kerberos >>/tmp/kafka_kerbeors_debug.txt
