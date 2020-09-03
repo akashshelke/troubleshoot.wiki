@@ -30,3 +30,27 @@ curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application
 #token=`curl -k 'https://`hostname -f`:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=<username>&password=<user password>'`
 
 #curl -k --header "Authorization: Bearer $token" -i -H 'Content-Type: application/json' -XPUT -d'{"id":"\<processor group id>","state":"RUNNING"}' https://`hostname -f`:9091/nifi-api/flow/process-groups/<processor group id>
+
+
+---------
+get the queue duration of flowfiles.
+
+Step1.
+get a access token (call will be different for different access provider)
+If kerberos provider
+#kinit <username>
+#token=`curl -k -X POST --negotiate -u : https://<nifi-hostname>:9091/nifi-api/access/kerberos`
+
+if ldap provider 
+#token=`curl -k 'https://<nifi-hostname>:9091/nifi-api/access/token' -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --data 'username=<username>&password=<user password>'`
+
+Step2:
+get the listing queue request 
+#curl -k --header "Authorization: Bearer $token" -X POST https://<nifi-hostname>:9091/nifi-api/flowfile-queues/<queue uid>/listing-requests |python -m json.tool |grep id 
+
+The <queue uid> can be found on nifi UI (highlight the queue by a left click on queue and uuid should be displayed on left middle side on UI)
+
+Step3:
+Use listing queue id request to get list of flowfiles and their durations:
+
+#curl -k --header "Authorization: Bearer $token" -X GET https://<nifi-hostname>:9091/nifi-api/flowfile-queues/<queue uid>/listing-requests/<listing-requests id> |python -m json.tool
