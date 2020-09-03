@@ -1,6 +1,6 @@
 -to enabled kerberos login
 
-Please take backup of 
-Then please add below line in the same script at the end of the file /usr/hdf/current/kafka-broker/bin/kafka-console-producer.sh
-export KAFKA_CLIENT_KERBEROS_PARAMS="-Djava.security.auth.login.config=$KAFKA_HOME/config/kafka_client_jaas.conf"
+-Please enable kerberos debug and share the producer output in a file (please share from working and non working node)
+To enable the kerberos debug please take backup of /usr/hdf/current/kafka-broker/bin/kafka-console-producer.sh.
+Then add below line before the last line of file /usr/hdf/current/kafka-broker/bin/kafka-console-producer.sh
 
