@@ -1,0 +1,12 @@
+LDAP
+- nifi-registry-app.log from /var/log/nifi-registry/1. 
+- screenshot of login prompt on registry UI 
+- authorizers.xml ,identity-providers.xml,nifi-registry.properties from /etc/nifi-registry/conf/
+- output files from of below commands
+#openssl s_client -connect <ldap-server>:636 >>/tmp/openssl_output.txt
+#keytool -list -v -keystore <keystore file> >>/tmp/keystore_list.txt
+#keytool -list -v -keystore <truststore file> >>/tmp/truststore_list.txt
+
+This keystore and truststore paths can be found in /etc/nifi-registry/conf/identity-providers.xml
+
+-ldapsearch output for your user (initial admin identity user)
