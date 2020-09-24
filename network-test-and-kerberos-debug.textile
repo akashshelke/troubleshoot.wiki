@@ -19,7 +19,10 @@
 
 -----tcpdump for kerberos
 #yum install tcpdump -y 
-# tcpdump -i any -w /var/tmp/krb_.pcap port 88 &
+# tcpdump -i any -w /tmp/krb_.pcap port 88 &
 # any command like kafka producer
 
 # tshark -r /var/tmp/krb_.pcap -O kerberos >>/tmp/kafka_kerbeors_debug.txt
+
+--krberos debug 
+#export KRB5_TRACE=/tmp/krb5trace.txt
