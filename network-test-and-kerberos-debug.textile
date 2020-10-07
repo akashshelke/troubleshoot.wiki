@@ -26,3 +26,7 @@
 
 --krberos debug 
 #export KRB5_TRACE=/tmp/krb5trace.txt
+
+
+---freeIPA generate keytabs
+#ipa-getkeytab -s <free-ipa-server> -p <HTTP principle> -k /var/tmp/keytabs/spenego.service.keytab
