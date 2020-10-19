@@ -13,7 +13,10 @@ Maximum Timer Driven Thread Count
 Maximum Event Driven Thread Count
 -output of below command from nifi server
 #lscpu
--Also please let me know 
+#free -h 
+#ps -ef|grep nifi 
+# <java-home>/bin/jmap -heap  <nifi-pid>  //please run this command with nifi user
+-Also please let me know value of 
 Ambari>>nifi>>coinfigs>>advance nifi-env >>"Open files limit for Nifi"
 
 
