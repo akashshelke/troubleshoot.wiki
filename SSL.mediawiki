@@ -54,3 +54,7 @@ ssh $host2 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.
 ssh $host3 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
 ssh $host4 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
 ssh $host5 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.jks"
+
+--verify cert and key match
+#openssl x509 -noout -modulus -in file.pem | openssl md5
+#openssl rsa -noout -modulus -in file.key | openssl md5
