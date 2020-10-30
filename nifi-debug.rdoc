@@ -28,6 +28,9 @@ Please replace this three lines with below six lines as below
 >>get threadump from disconnected node at time of disconnection 
 /usr/hdf/current/nifi/bin/nifi.sh dump /tmp/$(hostname -f)_$(date +%Y-%m-%d_%H:%M)_thread_dump.log
 Please run 4 iterations of thread dump 5 minutes apart please
+>>or (for hdf)
+su - nifi 
+# for i in {1..5}; do PID=$(cat /usr/hdf/current/nifi/run/nifi.pid);jstack $PID >> cloudera_working.jstack.$1;echo "Waiting 1 minutes for the next jstack command on NiFi PID: $PID This is run $i of 5 : $i/5";sleep 60; done;unset PID
 
 -----heap -----
 Please go to Ambari>>nifi>>configs>>Advanced nifi-bootstrap-env>>Template for bootstrap.conf
