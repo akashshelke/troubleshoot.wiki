@@ -58,3 +58,14 @@ ssh $host5 "chmod 777 /etc/server.truststore.jks;chmod 777 /etc/server.keystore.
 --verify cert and key match
 #openssl x509 -noout -modulus -in file.pem | openssl md5
 #openssl rsa -noout -modulus -in file.key | openssl md5
+
+#/opt/cloudera/parcels/CFM-1.1.0.0/TOOLKIT/bin/tls-toolkit.sh client -c <toolkit ca server> -p 10443 --dn "CN=serviceuser, OU=NiFi" --keyStoreType jks --token <my token>
+
+You can change --dn as per your requirements. 
+-Note : --token is value which is configured at installation. It can be recovered from nifi ca toolkit server from below file
+#/run/cloudera-scm-agent/process/<latest op id>-nifitoolkitca-NIFI_TOOLKIT_SERVER/config.json
+
+Above command will create a keystore and a truststore file in same working dir. The password for this files will be exist in config.json file created by above tool in same dir.
+
+Reference docs (client section)
+https://docs.cloudera.com/HDPDocuments/HDF3/HDF-3.5.1/nifi-toolkit/content/client-server.html
