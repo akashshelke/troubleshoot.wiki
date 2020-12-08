@@ -12,13 +12,13 @@
 CREATE TABLE IF NOT EXISTS encrypted.temp ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS TEXTFILE;
 
 >>create original table
-CREATE TABLE IF NOT EXISTS encrypted.underscore_test ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS ORC;
+CREATE TABLE IF NOT EXISTS encrypted.encrypted ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS ORC;
 
 >>load data to tmp table
 LOAD DATA LOCAL INPATH '/tmp/employeetable.txt' OVERWRITE INTO TABLE encrypted.temp;
 
 >>Load data to orc table
- INSERT INTO TABLE unencrypted.unencrypted  SELECT * FROM encrypted.test;
+ INSERT INTO TABLE encrypted.encrypted  SELECT * FROM encrypted.temp;
 
 >>Load single line
- INSERT INTO  TABLE encrypted.test VALUES (1401, 'Akash', 45000, "Technical manager");
+ INSERT INTO  TABLE encrypted.encrypted VALUES (1401, 'Akash', 45000, "Technical manager");
