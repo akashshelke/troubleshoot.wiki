@@ -18,5 +18,3 @@ ENTRYPOINT ["/usr/sbin/httpd", "-D", "FOREGROUND"]
 #docker -save -o /opt/imagename.tar.gz akash:firstimage
 #scp   /opt/imagename.tar.gz to new node 
 #docker load -i /opt/imagename.tar.gz 
-
-
