@@ -13,7 +13,7 @@
 -network overview 
 #netstat -i 
 #netstat -s
-
+##netstat -s | egrep "retransmited|sent out|socket|buffer|overflow|total packets received"
 --------
 #ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head
 
