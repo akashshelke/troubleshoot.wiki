@@ -22,8 +22,19 @@ Ambari>>nifi>>coinfigs>>advance nifi-env >>"Open files limit for Nifi"
 
 --------content repo full
 
-Also please attach 
--nifi.properties
+Please let us know
+-How many nifi nodes you have ? how many are affected with this ?
+-How much was it utilising before the
+-Is their any new flow deployed recently ?
+-Are you able to see any errors or queue piling up on any flow?
+
+Please attach 
+-all recent nifi app logs 
 -screenshot of NiFi UI>> summary>> connections >><sorted with size>
 -screenshot of nifi UI status bar (to check total active flowfile size)
+-nifi.properties 
+-Which repo or dir is consuming more space?
+#du -sh /<parent dirs of repos>/*
+-outout of 
+#df -h 
 #du -sch /<content repo path>/content_repository/*/archive
