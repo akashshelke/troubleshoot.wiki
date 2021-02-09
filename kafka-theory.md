@@ -33,3 +33,27 @@ request.timeout.ms specifies how long the consumer will wait for a response from
 max.poll.interval.ms is used in a couple of use cases. It first specifies how often the consumer was to intereact with brokers (to confirm it's alive) but it's also used when the consumer joins a group. In this case, it indicates how long the broker can take to respond to the join group request.
 
 So if max.poll.interval.ms is larger than request.timeout.ms, you see that the broker may take longer to respond than the consumer will wait. So the consumer could timeout requests.
+
+----=kafka tuning 
+[1] Ambari >>kafka>>conf
+socket.receive.buffer.bytes=1048576 
+replica.socket.receive.buffer.bytes=1048576  
+replica.fetch.max.bytes=5242880 
+
+num.io.threads=14   (based on number of disk used by kafka. Current val is 8)
+num.network.threads=8  (based on concurrent new client conn, and setting 8 would enable a faster connection/authentication phase. Current val is 3)
+num.replica.fetchers=3   (3 replica-fetcher threads to every broker for each broker. Current val is 1)
+
+[2]OS level, To be updated in /etc/sysctl.conf (  For 10Gbps NIC, but should be checked with linux vendor once)
+
+net.core.rmem_max = 67108864
+net.core.wmem_max = 67108864
+net.core.rmem_default = 65536 
+net.core.wmem_default = 65536 
+net.ipv4.tcp_rmem = 65536 65536 67108864
+net.ipv4.tcp_wmem = 65536 65536 67108864 
+net.ipv4.tcp_mem = 67108864 67108864 67108864 
+net.core.netdev_max_backlog = 250000
+net.ipv4.tcp_sack = 1
+net.ipv4.tcp_fin_timeout = 30
+net.ipv4.tcp_moderate_rcvbuf = 1
