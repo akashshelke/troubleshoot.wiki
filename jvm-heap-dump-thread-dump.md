@@ -11,4 +11,5 @@ jmap -histo <Active_RM_PID>
 
 
 ------------
-# for i in {1..5}; do PID=<RM-pid>;jstack $PID >> cloudera_RM.jstack.$1;echo "Waiting 1 minutes for the next jstack command on RM PID: $PID This is run $i of 5 : $i/5";sleep 60; done;unset PID
+#export PID=<Java process pid>
+# for i in {1..5};jstack $PID >>threadump.jstack.$1;echo "Waiting 1 minutes for the next jstack command on RM PID: $PID This is run $i of 5 : $i/5";sleep 60; done;unset PID
