@@ -23,7 +23,14 @@ Please replace this three lines with below six lines as below
 <logger name="org.springframework.security" level="DEBUG" additivity="false">
             <appender-ref ref="USER_FILE"/>
             </logger>
+--to enable debug for kerberos 
+<logger name="org.apache.hadoop.security" level="DEBUG"/>
+<logger name="org.apache.hadoop.hive" level="DEBUG"/>
+<logger name="org.apache.zookeeper.ZooKeeper" level="DEBUG"/>
+<logger name="org.apache.zookeeper.ClientCnxn" level="DEBUG"/>
 
+and add below in bootstrap.conf 
+java.arg.16=-Dsun.security.krb5.debug=true
 -------threaddump
 >>get threadump from disconnected node at time of disconnection 
 /usr/hdf/current/nifi/bin/nifi.sh dump /tmp/$(hostname -f)_$(date +%Y-%m-%d_%H:%M)_thread_dump.log
