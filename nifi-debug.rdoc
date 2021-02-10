@@ -3,6 +3,22 @@ Please add below line in Ambari >>nifi>>configs >> Advanced nifi-node-logback-en
 #<logger name='org.apache.nifi.nar' level='DEBUG' />
 
 <logger name="org.apache.nifi.remote" level="DEBUG"/>
+--runtime debug--
+#ssh to nifi node
+#vi /etc/nifi/conf/logback.xml 
+#add below DEBUG lines just below "<!-- valid logging levels: TRACE, DEBUG, INFO, WARN, ERROR -->"
+
+It should look like below 
+.
+.
+<!-- valid logging levels: TRACE, DEBUG, INFO, WARN, ERROR -->
+<logger name="org.apache.hadoop.security" level="DEBUG"/>
+<logger name="org.apache.hadoop.hive" level="DEBUG"/>
+<logger name="org.apache.zookeeper.ZooKeeper" level="DEBUG"/>
+<logger name="org.apache.zookeeper.ClientCnxn" level="DEBUG"/>
+.
+.
+-This should enable debug logging in few minutes in same node . Please start flow and wait for some time until you see debug logs and capture those logs.
 
 ----to enable debug for login 
 Ambari>>nifi>>Advanced nifi-node-logback-env>>Template for logback.xml
