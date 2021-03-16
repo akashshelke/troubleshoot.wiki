@@ -53,7 +53,7 @@ ssl.keystore.password=Centos
 ssl.keystore.type=JKS 
 ssl.truststore.location=/etc/server.truststore.jks
 ssl.truststore.password=Centos
-ssl.keystore.type=JKS
+ssl.truststore.type=JKS
 
 Note:
 
