@@ -5,7 +5,7 @@
 #ssh hostname 
 #telnet hostname  <same port used in nc>
 #nc -vz $HOSTNAME $PORT
-
+#nc -vzu $HOSTNAME $PORT (for udp port)
 ---------------network---------
 -Check packet drop 
 #ping -n 100 <hostname>
