@@ -9,16 +9,16 @@
 1405	Lakhan	33000	Op Admin
 
 >>create temp table
-CREATE TABLE IF NOT EXISTS encrypted.temp ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS TEXTFILE;
+CREATE TABLE IF NOT EXISTS test.temp ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS TEXTFILE;
 
 >>create original table
-CREATE TABLE IF NOT EXISTS encrypted.encrypted ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS ORC;
+CREATE TABLE IF NOT EXISTS test.test ( eid int, name String, salary String, destination String)  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n' STORED AS ORC;
 
 >>load data to tmp table
-LOAD DATA LOCAL INPATH '/tmp/employeetable.txt' OVERWRITE INTO TABLE encrypted.temp;
+LOAD DATA LOCAL INPATH '/tmp/employeetable.txt' OVERWRITE INTO TABLE test.temp;
 
 >>Load data to orc table
- INSERT INTO TABLE encrypted.encrypted  SELECT * FROM encrypted.temp;
+ INSERT INTO TABLE test.test  SELECT * FROM test.temp;
 
 >>Load single line
  INSERT INTO  TABLE encrypted.encrypted VALUES (1401, 'Akash', 45000, "Technical manager");
