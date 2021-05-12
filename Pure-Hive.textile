@@ -21,4 +21,4 @@ LOAD DATA LOCAL INPATH '/tmp/employeetable.txt' OVERWRITE INTO TABLE test.temp;
  INSERT INTO TABLE test.test  SELECT * FROM test.temp;
 
 >>Load single line
- INSERT INTO  TABLE encrypted.encrypted VALUES (1401, 'Akash', 45000, "Technical manager");
+ INSERT INTO  TABLE test.test VALUES (1401, 'Akash', 45000, "Technical manager");
